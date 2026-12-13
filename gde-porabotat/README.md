@@ -15,7 +15,8 @@ pnpm build    # проверка типов + production-сборка в dist/
 Аутентификация работает через Supabase Auth: почта и пароль, подтверждение почты кодом из письма.
 
 1. Скопируйте `.env.example` в `.env.local` и подставьте значения проекта Supabase:
-   `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY` (Settings → API). `.env.local` не коммитится.
+   `VITE_SUPABASE_URL` (Project URL) и `VITE_SUPABASE_PUBLISHABLE_KEY` (Publishable key из
+   Settings → API). `.env.local` не коммитится. Старое имя `VITE_SUPABASE_ANON_KEY` тоже работает.
 2. В Supabase: Authentication → Providers → Email включён; для регистрации с кодом нужен
    включённый `Confirm email` и шаблон письма `Confirm signup` с `{{ .Token }}` (6-значный код).
 3. В приложении: «Нет аккаунта? Зарегистрироваться» → почта и пароль → «Зарегистрироваться» →

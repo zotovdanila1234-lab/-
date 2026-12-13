@@ -274,7 +274,7 @@
 
 **Сделано**
 
-- Подключён Supabase Auth (`@supabase/supabase-js`, `src/lib/supabase.ts`); URL и anon/publishable key берутся из `.env.local` (не коммитится), шаблон — `.env.example`.
+- Подключён Supabase Auth (`@supabase/supabase-js`, `src/lib/supabase.ts`); Project URL и Publishable key (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`) берутся из `.env.local` (не коммитится), шаблон — `.env.example`.
 - `src/auth.ts` переведён на Supabase: `getSession` при запуске, `signInWithPassword` для входа, `signUp` для регистрации, `verifyOtp` для кода подтверждения, `resend` для повторной отправки, `signOut` для выхода. Ошибки Supabase переводятся на русский.
 - На экране входа добавлена отдельная кнопка «Зарегистрироваться»; создан экран `RegisterScreen`: почта и пароль → отправка кода → ввод 6-значного кода → автоматический вход; есть повторная отправка кода с паузой 60 секунд и возможность изменить почту.
 - Адрес ожидающей подтверждения регистрации сохраняется в `localStorage` (`workplaces.pendingSignup.v1`), чтобы после F5 вернуться к вводу кода. После успешного подтверждения ключ удаляется.

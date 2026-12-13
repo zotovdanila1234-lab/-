@@ -43,7 +43,7 @@ jobs:
         # бандл, а доступ к данным ограничивают RLS-политики.
         env:
           VITE_SUPABASE_URL: https://bnobrcivnkauwxgmmjum.supabase.co
-          VITE_SUPABASE_ANON_KEY: sb_publishable_JrRJ_ykF7B6L4XE5fT_n4Q_HFAOrb-E
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrRJ_ykF7B6L4XE5fT_n4Q_HFAOrb-E
         run: pnpm build
 
       - uses: actions/configure-pages@v5
