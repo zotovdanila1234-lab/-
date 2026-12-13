@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gde-porabotat/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: gde-porabotat/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: gde-porabotat
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        working-directory: gde-porabotat
+        # URL и publishable-ключ Supabase публичны: они попадают в браузерный
+        # бандл, а доступ к данным ограничивают RLS-политики.
+        env:
+          VITE_SUPABASE_URL: https://bnobrcivnkauwxgmmjum.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_JrRJ_ykF7B6L4XE5fT_n4Q_HFAOrb-E
+        run: pnpm build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: gde-porabotat/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
