@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Явно закрепляем нормализацию переводов строк для текстовых файлов проекта
+* text=auto eol=lf
